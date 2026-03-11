@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Student Applications</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>ID</th>
+<th>Student Name</th>
+<th>Course</th>
+<th>Status</th>
+<th>Photo</th>
+<th>Marksheet</th>
+<th>Action</th>
+</tr>
+
+{% for app in applications %}
+
+<tr>
+
+<td>{{ app[0] }}</td>
+<td>{{ app[1] }}</td>
+<td>{{ app[2] }}</td>
+<td>{{ app[3] }}</td>
+
+<td>
+<a href="/{{ app[4] }}" target="_blank">View Photo</a>
+</td>
+
+<td>
+<a href="/{{ app[5] }}" target="_blank">Download Marksheet</a>
+</td>
+
+<td>
+
+<a href="/update-status/{{ app[0] }}/Approved">Approve</a>
+
+|
+
+<a href="/update-status/{{ app[0] }}/Rejected">Reject</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

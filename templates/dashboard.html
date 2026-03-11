@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+<h2>Student Dashboard</h2>
+
+{% if applied %}
+
+<h3>You have already applied.</h3>
+
+<p>Status: <strong>{{ status }}</strong></p>
+
+{% else %}
+
+<h3>Apply for Course</h3>
+
+<form method="POST" action="/apply" enctype="multipart/form-data">
+
+<label>Select Course</label>
+
+<select name="course">
+
+{% for c in courses %}
+<option value="{{c[0]}}">{{c[1]}}</option>
+{% endfor %}
+
+</select>
+
+<label>Upload Photo</label>
+<input type="file" name="photo" required>
+
+<label>Upload Marksheet</label>
+<input type="file" name="marksheet" required>
+
+<button class="btn">Submit Application</button>
+
+</form>
+
+{% endif %}
+
+</section>
+
+{% endblock %}
